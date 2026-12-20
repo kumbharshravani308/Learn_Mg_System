@@ -8,4 +8,8 @@ import com.SpringBoot.Entity.Enrollment;
 @Repository
 public interface EnrollmentRepository  extends CrudRepository<Enrollment, Integer>{
 
+	boolean existsById(Long studentId, Long studentId2);
+
+	boolean existsByStudentIdAndCourseId(Long studentId, Long courseId);
+	
 }

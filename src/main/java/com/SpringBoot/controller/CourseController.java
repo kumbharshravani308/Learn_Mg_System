@@ -7,6 +7,7 @@ import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
+import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 
 import com.SpringBoot.Entity.Course;
@@ -29,8 +30,9 @@ public class CourseController {
 	}
 	
 	@GetMapping("/getAllCourses")
-	public Iterable<Course> getAllCourse(int page){
-		Iterable<Course> courses=courseService.getAllCourses(page);
+	public Iterable<Course> getAllCourse(@RequestParam int page
+			,@RequestParam(required = false) String search){
+		Iterable<Course> courses=courseService.getAllCourses(page,search);
 		return courses;
 	}
 	

@@ -13,6 +13,8 @@ import com.SpringBoot.Entity.Student;
 import com.SpringBoot.Repo.EnrollmentRepository;
 import com.SpringBoot.Repo.StudentRepository;
 import com.SpringBoot.dto.EnrollmentRequestDTO;
+import com.SpringBoot.exception.DuplicateEnrollmentException;
+import com.SpringBoot.exception.ResourceNotFoundException;
 
 @Service
 public class EnrollmentService {
@@ -29,17 +31,30 @@ public class EnrollmentService {
 	
 	@Autowired
 	public CourseService courseService;
+	
 
 	
 	public void enrollStudent(EnrollmentRequestDTO enrollmentRequestDTO) {
 		
+		Student student = studentRepo.findById(enrollmentRequestDTO.getStudentId()).orElseThrow(() ->
+			        new ResourceNotFoundException(
+			            "Student not found with ID: " + enrollmentRequestDTO.getStudentId()
+			      ));
+
+		Course course = courseService.getCourseById(enrollmentRequestDTO.getCourseId()).orElseThrow(() ->
+			        new ResourceNotFoundException(
+			            "Course not found with ID: " + enrollmentRequestDTO.getCourseId()
+			        ));
 		
-		Student student = studentRepo.findById(enrollmentRequestDTO.getStudentId())
-		        .orElseThrow(() -> new RuntimeException("Student not found"));
+		if (enrollmentRepository.existsByStudentIdAndCourseId(
+		        enrollmentRequestDTO.getStudentId(),
+		        enrollmentRequestDTO.getCourseId())) {
 
-		Course course = courseService.getCourseById(enrollmentRequestDTO.getCourseId())
-		        .orElseThrow(() -> new RuntimeException("Course not found"));
-
+		    throw new DuplicateEnrollmentException(
+		        "Student already enrolled in this course"
+		    );
+		}
+		
 	    Enrollment enrollment = new Enrollment();
 
 	    enrollment.setStudent(student);

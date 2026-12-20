@@ -9,5 +9,5 @@ import com.SpringBoot.Entity.Course;
 
 @Repository
 public interface CourseRepository extends  CrudRepository<Course, Long>,PagingAndSortingRepository<Course, Long> {
-
+	 
 }
